@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Diagnóstico de VIH: Guía interactiva - Algoritmos, mejores pruebas y evidencia</title>
+    <!-- Fuente moderna y sistema de íconos (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Roboto', sans-serif;
+            background: linear-gradient(145deg, #eef2f9 0%, #d9e2ef 100%);
+            color: #1a2c3e;
+            padding: 2rem 1rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Tarjeta principal */
+        .card {
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(0px);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.25), 0 4px 12px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* Encabezado */
+        .hero {
+            background: linear-gradient(135deg, #0b2b3b 0%, #1a4a6f 100%);
+            padding: 2rem 2rem 1.8rem;
+            color: white;
+            border-bottom: 4px solid #ffb347;
+        }
+
+        .hero h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 i {
+            background: #ffb347;
+            padding: 10px;
+            border-radius: 60px;
+            color: #1a2c3e;
+            font-size: 1.4rem;
+        }
+
+        .hero .badge-mex {
+            background: #ffb34720;
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+            border: 1px solid #ffb34780;
+        }
+
+        .hero p {
+            margin-top: 0.8rem;
+            opacity: 0.9;
+            font-size: 1rem;
+            max-width: 90%;
+        }
+
+        /* contenido */
+        .content {
+            padding: 2rem;
+        }
+
+        /* grid para secciones */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .info-panel {
+            background: #f8fafd;
+            border-radius: 1.5rem;
+            padding: 1.4rem 1.8rem;
+            border-left: 6px solid;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .info-panel:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px -12px rgba(0,0,0,0.12);
+        }
+
+        .panel-gen4 {
+            border-left-color: #2b7a4b;
+        }
+        .panel-viral {
+            border-left-color: #c44536;
+        }
+        .panel-wb {
+            border-left-color: #b33b2c80;
+            background: #fff5f0;
+        }
+        .panel-rapid {
+            border-left-color: #e68a2e;
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .panel-title i {
+            font-size: 1.8rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eef2fa;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            margin: 0.25rem 0.25rem 0 0;
+        }
+
+        .highlight {
+            background: #ffefcf;
+            border-radius: 12px;
+            padding: 0.2rem 0.4rem;
+            font-weight: 600;
+            color: #bc6f1a;
+        }
+
+        .algoritmo-card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+            padding: 1.5rem;
+            margin: 2rem 0 1.5rem;
+            border: 1px solid #cbdde9;
+        }
+
+        .step-flow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 1.2rem 0;
+        }
+
+        .step {
+            background: #ecf3f9;
+            border-radius: 60px;
+            padding: 0.6rem 1.4rem;
+            font-weight: 600;
+            text-align: center;
+            flex: 1;
+            min-width: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .step-arrow {
+            font-size: 1.4rem;
+            color: #1a4a6f;
+        }
+
+        .brand-section {
+            background: #e9f0f5;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            background: white;
+            border-radius: 80px;
+            padding: 0.4rem 1.2rem;
+            margin: 0.4rem 0.8rem 0.4rem 0;
+            font-weight: 600;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .brand i {
+            margin-right: 8px;
+            color: #1f6392;
+        }
+
+        .footer-note {
+            background: #0b2b3b;
+            border-radius: 1.2rem;
+            padding: 1.3rem 1.8rem;
+            color: #d4e6f1;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+        }
+
+        button, .toggle-btn {
+            background: #ffb347;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 0.8rem;
+            color: #1e2f3a;
+        }
+
+        button:hover {
+            background: #ff9f1c;
+            transform: scale(1.02);
+        }
+
+        hr {
+            margin: 1.2rem 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, #cbdde9, transparent);
+        }
+
+        @media (max-width: 680px) {
+            .hero h1 { font-size: 1.5rem; }
+            .content { padding: 1.2rem; }
+            .step-flow { flex-direction: column; align-items: stretch; }
+            .step-arrow { transform: rotate(90deg); align-self: center; }
+        }
+        .icon-list {
+            list-style: none;
+            margin-top: 0.6rem;
+        }
+        .icon-list li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .icon-list li i {
+            width: 1.4rem;
+            color: #2b7a4b;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <div class="hero">
+            <h1>
+                <i class="fas fa-vial"></i> 
+                Diagnóstico de VIH: evidencia actual y mejores prácticas
+            </h1>
+            <div class="badge-mex">
+                <i class="fas fa-map-marker-alt"></i> Contexto México · NOM-010 vs estándares internacionales
+            </div>
+            <p>Basado en el artículo científico "Near misdiagnosis of acute HIV-infection" y literatura de Inmunología. 
+                Algoritmos recomendados por OMS/CDC frente a Western Blot obsoleto. Pruebas de 4ª Generación y Carga Viral como gold standard en fase aguda.
+            </p>
+        </div>
+
+        <div class="content">
+            <!-- Resumen cambio de paradigma -->
+            <div style="background:#eef2fa; border-radius: 1rem; padding: 0.8rem 1.5rem; margin-bottom: 2rem; border-left: 8px solid #ffb347;">
+                <i class="fas fa-exclamation-triangle" style="color:#c44536; margin-right: 10px;"></i>
+                <strong>Cambio de paradigma en México:</strong> Aunque la NOM-010 aún exige Western Blot como confirmatoria, los estándares internacionales (CDC/OMS) y la evidencia clínica recomiendan <strong>abandonar el Western Blot</strong> en favor de algoritmos con ELISA 4ª Generación + Carga Viral (NAT) para infección aguda.
+            </div>
+
+            <!-- Grid de métodos diagnósticos -->
+            <div class="grid-2col">
+                <!-- ELISA 4ta generación -->
+                <div class="info-panel panel-gen4">
+                    <div class="panel-title">
+                        <i class="fas fa-flask" style="color:#2b7a4b;"></i> 
+                        ELISA 4ª Generación
+                    </div>
+                    <span class="tag"><i class="fas fa-star-of-life"></i> MEJOR OPCIÓN PARA TAMIZAJE</span>
+                    <span class="tag"><i class="fas fa-clock"></i> Ventana ~14-21 días</span>
+                    <p style="margin-top: 12px;">Detecta <strong>anticuerpos IgG/IgM + antígeno p24</strong>. Reduce significativamente el período ventana comparado con pruebas de 3ª generación. Es la prueba de elección en laboratorio clínico.</p>
+                    <ul class="icon-list">
+                        <li><i class="fas fa-check-circle"></i> Alta sensibilidad y especificidad</li>
+                        <li><i class="fas fa-chart-line"></i> Detecta infección temprana (fase aguda)</li>
+                        <li><i class="fas fa-microscope"></i> Recomendada por CDC/OMS como primer escalón</li>
+                    </ul>
+                    <div class="brand-section" style="background:transparent; padding:0; margin-top: 10px;">
+                        <span style="font-weight:600;"><i class="fas fa-tag"></i> Marcas líderes:</span> 
+                        <span class="brand"><i class="fas fa-dna"></i> Genscreen Ultra HIV (Biorad)</span>
+                        <span class="brand"><i class="fas fa-vial"></i> Abbott (CMIA)</span>
+                    </div>
+                </div>
+
+                <!-- Carga Viral (NAT) -->
+                <div class="info-panel panel-viral">
+                    <div class="panel-title">
+                        <i class="fas fa-dna" style="color:#c44536;"></i> 
+                        Carga Viral (NAT / PCR)
+                    </div>
+                    <span class="tag"><i class="fas fa-trophy"></i> GOLD STANDARD en fase aguda</span>
+                    <span class="tag"><i class="fas fa-bolt"></i> Detecta RNA viral</span>
+                    <p style="margin-top: 12px;">Prueba molecular de ácidos nucleicos. Detecta el virus incluso antes que el ELISA 4ª Gen sea positivo. <strong>Confirmatoria de oro</strong> ante sospecha de infección reciente con Western Blot negativo.</p>
+                    <ul class="icon-list">
+                        <li><i class="fas fa-syringe"></i> Útil en seroconversión temprana</li>
+                        <li><i class="fas fa-ban"></i> No usar como tamizaje masivo (costo)</li>
+                        <li><i class="fas fa-chart-simple"></i> En el caso clínico, resolvió el diagnóstico</li>
+                    </ul>
+                    <button id="infoCargaBtn" class="toggle-btn"><i class="fas fa-lightbulb"></i> Dato clave: caso clínico</button>
+                    <div id="cargaExtra" style="display: none; margin-top: 12px; background:#fff0e6; border-radius: 12px; padding: 0.8rem; font-size:0.9rem;">
+                        <i class="fas fa-file-alt"></i> En el artículo reportado, paciente con síntomas agudos, Western Blot negativo y ELISA reactivo. La carga viral fue la única prueba que confirmó infección por VIH-1, evitando un "casi mal diagnóstico".
+                    </div>
+                </div>
+
+                <!-- Western Blot (desuso) -->
+                <div class="info-panel panel-wb">
+                    <div class="panel-title">
+                        <i class="fas fa-times-circle" style="color:#b33b2c;"></i> 
+                        Western Blot (Obsoleto)
+                    </div>
+                    <span class="tag"><i class="fas fa-skull-crosswalk"></i> En desuso según OMS/CDC</span>
+                    <span class="tag"><i class="fas fa-flag-mexico"></i> Aún exigido por NOM-010</span>
+                    <p>Alta tasa de resultados <strong>negativos o indeterminados</strong> en infección aguda (ventana prolongada). El artículo científico es muy crítico: su uso retrasa diagnóstico y lleva a falsa seguridad.</p>
+                    <div style="background:#ffe1d9; border-radius:12px; padding: 8px 12px; margin-top: 12px;">
+                        <i class="fas fa-microphone-alt"></i> <strong>Recomendación:</strong> No basar diagnóstico en Western Blot, especialmente en pacientes con conductas de riesgo recientes o síntomas compatibles con primoinfección.
+                    </div>
+                </div>
+
+                <!-- Pruebas Rápidas -->
+                <div class="info-panel panel-rapid">
+                    <div class="panel-title">
+                        <i class="fas fa-stopwatch" style="color:#e68a2e;"></i> 
+                        Pruebas Rápidas
+                    </div>
+                    <span class="tag"><i class="fas fa-store"></i> Tamizaje en punto de atención</span>
+                    <span class="tag"><i class="fas fa-exclamation-triangle"></i> Limitaciones en fase aguda</span>
+                    <p>En el caso clínico, <strong>múltiples pruebas rápidas negativas</strong> mientras que ELISA 4ª Gen era positivo. Útiles para tamizaje comunitario, pero una prueba rápida negativa <strong>NO descarta infección reciente</strong> si hay sospecha clínica.</p>
+                    <ul class="icon-list">
+                        <li><i class="fas fa-vial"></i> Algunas marcas: <strong>ALERE HIV-Combo (4ª Gen rápida)</strong> pero con falsos negativos en fase aguda.</li>
+                        <li><i class="fas fa-chart-line"></i> Sensibilidad menor que ELISA de laboratorio en ventana temprana.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ALGORITMO RECOMENDADO (interactivo) -->
+            <div class="algoritmo-card">
+                <h3><i class="fas fa-project-diagram"></i> Algoritmo diagnóstico óptimo (basado en evidencia OMS/CDC)</h3>
+                <div class="step-flow">
+                    <div class="step"><i class="fas fa-flask"></i> 1. Tamizaje: ELISA 4ª Gen</div>
+                    <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="step"><i class="fas fa-chart-line"></i> 2. Si es reactivo → Confirmación diferencial</div>
+                    <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="step"><i class="fas fa-dna"></i> 3. Carga Viral (NAT) si aguda o WB dudoso</div>
+                </div>
+                <div style="background: #eef2fa; border-radius: 1rem; padding: 1rem; margin-top: 1rem;">
+                    <i class="fas fa-check-double" style="color:#1f6392;"></i> <strong>Recomendación clave del artículo:</strong> Si ELISA 4ª Generación es reactivo y existe sospecha de infección reciente (síntomas, conducta de riesgo), solicitar <strong>carga viral</strong> sin esperar Western Blot. No retrasar diagnóstico.
+                </div>
+                <button id="toggleNormaBtn" style="background:#2b7a4b; color:white;"><i class="fas fa-balance-scale"></i> Ver contraste NOM-010 vs evidencia</button>
+                <div id="normaInfo" style="display: none; margin-top: 1rem; background: #f1f6fd; border-radius: 14px; padding: 0.8rem 1rem;">
+                    <strong>📜 NOM-010-SSA2-2010:</strong> Exige Western Blot como prueba confirmatoria. <br>
+                    <strong>🌍 Estándares internacionales (CDC/OMS):</strong> Recomiendan algoritmos con prueba de cuarta generación + prueba confirmatoria (diferencial o carga viral), abandonando Western Blot por baja sensibilidad en fase aguda. En México, expertos y el artículo instan a actualizar la norma.
+                </div>
+            </div>
+
+            <!-- Marcas comerciales y contexto México -->
+            <div class="brand-section" style="background: #e2ebf3;">
+                <h4 style="display: flex; align-items: center; gap: 8px;"><i class="fas fa-industry"></i> Marcas comerciales identificadas en el entorno mexicano</h4>
+                <p style="margin: 0.6rem 0;">Según el artículo y documentos de laboratorio clínico en México:</p>
+                <div>
+                    <div class="brand"><i class="fas fa-certificate"></i> <strong>Genscreen Ultra HIV (Biorad)</strong> – ELISA 4ª Gen utilizado en el caso clínico como prueba de referencia.</div>
+                    <div class="brand"><i class="fas fa-bolt"></i> <strong>ALERE HIV-Combo</strong> – Prueba rápida de 4ª generación (con potencial de falsos negativos en fase aguda).</div>
+                    <div class="brand"><i class="fas fa-chart-line"></i> <strong>Abbott (Architect, Alinity)</strong> – CMIA 4ª generación, ampliamente usado en laboratorios mexicanos.</div>
+                    <div class="brand"><i class="fas fa-microscope"></i> <strong>Roche (cobas)</strong> – Pruebas de carga viral (NAT) de alta sensibilidad.</div>
+                </div>
+                <p class="tag" style="background:#fff2e0;"><i class="fas fa-newspaper"></i> Fuente: "Near misdiagnosis of acute HIV-infection" y referencias de laboratorio nacional.</p>
+            </div>
+
+            <!-- cuadro resumen ejecutivo México -->
+            <div style="background: linear-gradient(120deg, #1f4662, #103b52); color: white; border-radius: 1.5rem; padding: 1.3rem 1.8rem; margin: 1.8rem 0;">
+                <h3><i class="fas fa-stethoscope"></i> Resumen ejecutivo para México</h3>
+                <ul style="margin-top: 12px; list-style: none;">
+                    <li><i class="fas fa-check-circle" style="color:#ffb347;"></i> ✔ Si puedes elegir, <strong>no uses Western Blot</strong> como única confirmación. Riesgo de infradiagnóstico en fase aguda.</li>
+                    <li><i class="fas fa-check-circle" style="color:#ffb347;"></i> ✔ La mejor prueba diagnóstica de laboratorio: <strong>ELISA/CMIA de 4ª Generación</strong>.</li>
+                    <li><i class="fas fa-check-circle" style="color:#ffb347;"></i> ✔ Ante ELISA reactivo + sospecha clínica de infección reciente, solicitar <strong>Carga Viral (NAT)</strong> – es la prueba definitiva.</li>
+                    <li><i class="fas fa-check-circle" style="color:#ffb347;"></i> ✔ Marcas de referencia: <strong>Biorad (Genscreen Ultra), Abbott</strong>. Carga viral: Roche, Abbott.</li>
+                    <li><i class="fas fa-check-circle" style="color:#ffb347;"></i> ✔ Cuidado con pruebas rápidas: en las primeras 2-3 semanas tienen alta tasa de <strong>falsos negativos</strong>.</li>
+                </ul>
+            </div>
+
+            <!-- Información adicional sobre periodos ventana -->
+            <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; margin-top: 1rem;">
+                <div style="flex:1; min-width: 180px; background: white; border-radius: 1rem; padding: 1rem; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+                    <i class="fas fa-hourglass-half" style="font-size: 2rem; color:#2b7a4b;"></i>
+                    <p style="font-weight: bold; margin: 0.5rem 0;">Período ventana</p>
+                    <small>ELISA 4ª Gen: 14-21 días<br>Carga Viral: 7-12 días<br>Rápidas: hasta 4-6 semanas</small>
+                </div>
+                <div style="flex:2; background: #fffaf2; border-radius: 1rem; padding: 1rem;">
+                    <i class="fas fa-quote-left"></i> <strong>Conclusión clínica del artículo:</strong> El retraso en el diagnóstico por adherencia a Western Blot casi conduce a un desenlace adverso. Implementar algoritmos modernos con 4ª generación y carga viral permite diagnóstico precoz, mejora el pronóstico y reduce la transmisión.
+                </div>
+            </div>
+
+            <div class="footer-note">
+                <i class="fas fa-book-open"></i> Basado en el análisis del documento "Lab 7 Inmuno.pdf" – Artículo "Near misdiagnosis of acute HIV-infection" y libro de Inmunología. 
+                Recomendaciones alineadas con CDC, OMS y literatura actual. La información aquí presentada tiene fines educativos y de actualización profesional.
+                <br><br>
+                <i class="fas fa-flag-checkered"></i> En México, urge la actualización de la NOM-010 para alinear los algoritmos diagnósticos a los estándares globales y evitar el "casi mal diagnóstico".
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Botón interactivo para mostrar información extra sobre carga viral
+    const cargaBtn = document.getElementById('infoCargaBtn');
+    const cargaExtraDiv = document.getElementById('cargaExtra');
+    if(cargaBtn && cargaExtraDiv){
+        cargaBtn.addEventListener('click', () => {
+            if(cargaExtraDiv.style.display === 'none' || cargaExtraDiv.style.display === ''){
+                cargaExtraDiv.style.display = 'block';
+                cargaBtn.innerHTML = '<i class="fas fa-lightbulb"></i> Ocultar detalle del caso';
+            } else {
+                cargaExtraDiv.style.display = 'none';
+                cargaBtn.innerHTML = '<i class="fas fa-lightbulb"></i> Dato clave: caso clínico';
+            }
+        });
+    }
+
+    // Botón norma vs evidencia
+    const normaBtn = document.getElementById('toggleNormaBtn');
+    const normaInfoDiv = document.getElementById('normaInfo');
+    if(normaBtn && normaInfoDiv){
+        normaBtn.addEventListener('click', () => {
+            if(normaInfoDiv.style.display === 'none' || normaInfoDiv.style.display === ''){
+                normaInfoDiv.style.display = 'block';
+                normaBtn.innerHTML = '<i class="fas fa-balance-scale"></i> Ocultar contraste normativo';
+            } else {
+                normaInfoDiv.style.display = 'none';
+                normaBtn.innerHTML = '<i class="fas fa-balance-scale"></i> Ver contraste NOM-010 vs evidencia';
+            }
+        });
+    }
+
+    // Inicializar elementos ocultos de forma segura
+    if(cargaExtraDiv) cargaExtraDiv.style.display = 'none';
+    if(normaInfoDiv) normaInfoDiv.style.display = 'none';
+</script>
+</body>
+</html>
